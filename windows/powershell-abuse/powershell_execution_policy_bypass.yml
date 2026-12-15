@@ -7,12 +7,12 @@ references:
     - https://redcanary.com/threat-detection-report/techniques/powershell/
 author: dcrowder252
 date: 2026/05/04
-modified: 2026/05/04
+modified: 2026/12/14
 tags:
     - attack.execution
     - attack.t1059.001
-    - attack.defense_evasion
-    - attack.t1562
+    - attack.defense-impairment
+    - attack.t1685
 logsource:
     category: process_creation
     product: windows

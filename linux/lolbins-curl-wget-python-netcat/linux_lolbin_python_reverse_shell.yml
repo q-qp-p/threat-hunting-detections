@@ -7,11 +7,10 @@ references:
     - https://gtfobins.github.io/gtfobins/python/
 author: dcrowder252
 date: 2026/10/15
-modified: 2026/10/15
+modified: 2026/12/14
 tags:
     - attack.execution
     - attack.t1059.006
-    - attack.command_and_control
 logsource:
     category: process_creation
     product: linux

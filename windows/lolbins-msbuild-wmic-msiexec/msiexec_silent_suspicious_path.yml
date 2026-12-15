@@ -7,9 +7,9 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
 author: dcrowder252
 date: 2026/10/01
-modified: 2026/10/01
+modified: 2026/12/14
 tags:
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1218.007
 logsource:
     category: process_creation

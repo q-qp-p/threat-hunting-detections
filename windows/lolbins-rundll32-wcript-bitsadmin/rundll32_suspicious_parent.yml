@@ -7,9 +7,9 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
 author: dcrowder252
 date: 2026/09/05
-modified: 2026/09/05
+modified: 2026/12/14
 tags:
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1218.011
     - attack.initial_access
     - attack.t1566.001

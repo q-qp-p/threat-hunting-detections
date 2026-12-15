@@ -7,10 +7,10 @@ references:
     - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
 author: dcrowder252
 date: 2026/05/06
-modified: 2026/05/06
+modified: 2026/12/14
 tags:
-    - attack.defense_evasion
-    - attack.t1070.001
+    - attack.defense-impairment
+    - attack.t1685.005
 logsource:
     category: process_creation
     product: windows

@@ -6,11 +6,10 @@ references:
     - https://attack.mitre.org/techniques/T1528/
 author: dcrowder252
 date: 2026/07/20
-modified: 2026/07/20
+modified: 2026/12/14
 tags:
     - attack.credential_access
     - attack.t1528
-    - attack.persistence
 logsource:
     product: azure
     service: auditlogs

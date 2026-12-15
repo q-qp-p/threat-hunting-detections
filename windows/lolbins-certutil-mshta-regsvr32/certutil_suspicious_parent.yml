@@ -7,9 +7,8 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
 author: dcrowder252
 date: 2026/08/30
-modified: 2026/08/30
+modified: 2026/12/14
 tags:
-    - attack.execution
     - attack.t1105
     - attack.initial_access
     - attack.t1566.001

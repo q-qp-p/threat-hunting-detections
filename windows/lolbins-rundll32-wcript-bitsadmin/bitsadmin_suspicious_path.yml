@@ -7,9 +7,9 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Bitsadmin/
 author: dcrowder252
 date: 2026/09/05
-modified: 2026/09/05
+modified: 2026/12/14
 tags:
-    - attack.command_and_control
+    - attack.stealth
     - attack.t1197
 logsource:
     category: process_creation

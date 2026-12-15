@@ -7,9 +7,9 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
 author: dcrowder252
 date: 2026/08/30
-modified: 2026/08/30
+modified: 2026/12/14
 tags:
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1140
 logsource:
     category: process_creation

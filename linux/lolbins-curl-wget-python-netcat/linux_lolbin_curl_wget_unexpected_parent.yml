@@ -7,9 +7,8 @@ references:
     - https://attack.mitre.org/techniques/T1190/
 author: dcrowder252
 date: 2026/10/15
-modified: 2026/10/15
+modified: 2026/12/14
 tags:
-    - attack.execution
     - attack.t1105
     - attack.initial_access
     - attack.t1190

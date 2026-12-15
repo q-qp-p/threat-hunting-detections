@@ -7,9 +7,9 @@ references:
     - https://attack.mitre.org/techniques/T1027/
 author: dcrowder252
 date: 2026/10/15
-modified: 2026/10/15
+modified: 2026/12/14
 tags:
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1027
     - attack.command_and_control
     - attack.t1105

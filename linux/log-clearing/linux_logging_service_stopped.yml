@@ -4,14 +4,14 @@ status: experimental
 description: Detects commands used to stop or disable logging services on Linux systems including rsyslog, syslog, and auditd. Attackers with sufficient privileges may attempt to stop logging services to prevent ongoing activity from being recorded. This technique is often observed in combination with other log clearing techniques and should be treated as suspicious when observed outside of approved maintenance windows.
 references:
     - https://attack.mitre.org/techniques/T1070/002/
-    - https://attack.mitre.org/techniques/T1562.001/
+    - https://attack.mitre.org/techniques/T1685/
 author: dcrowder252
 date: 2026/05/25
-modified: 2026/05/25
+modified: 2026/12/14
 tags:
-    - attack.defense_evasion
-    - attack.t1070.002
-    - attack.t1562.001
+    - attack.defense-impairment
+    - attack.t1685.006
+    - attack.t1685
 logsource:
     category: process_creation
     product: linux

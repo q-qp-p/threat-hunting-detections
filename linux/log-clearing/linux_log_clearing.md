@@ -84,7 +84,7 @@ Linux log clearing and tampering is categorized as:
 
 https://attack.mitre.org/techniques/T1070/003/
 
-**T1070.002 – Indicator Removal: Clear Linux or Mac System Logs**
+**T1685.006 – Clear Linux or Mac System Logs**
 
 https://attack.mitre.org/techniques/T1070/002/
 

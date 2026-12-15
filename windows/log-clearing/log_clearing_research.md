@@ -68,7 +68,7 @@ Log clearing observed in isolation may have a legitimate explanation. However, l
 
 Windows Event Log clearing is categorized as:
 
-**T1070.001 – Indicator Removal: Clear Windows Event Logs**
+**T1685.005 – Clear Windows Event Logs**
 
 https://attack.mitre.org/techniques/T1070/001/
 

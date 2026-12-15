@@ -2,7 +2,7 @@
 
 **Author:** dcrowder252
 **Date:** 2026/05/08
-**MITRE ATT&CK:** T1070.001, T1059.001
+**MITRE ATT&CK:** T1685.005, T1059.001
 **Reference:** https://attack.mitre.org/techniques/T1070/001/
 
 ---

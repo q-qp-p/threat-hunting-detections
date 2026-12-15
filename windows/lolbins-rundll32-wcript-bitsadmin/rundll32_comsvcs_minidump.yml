@@ -7,11 +7,11 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Rundll32/
 author: dcrowder252
 date: 2026/09/05
-modified: 2026/09/05
+modified: 2026/12/14
 tags:
     - attack.credential_access
     - attack.t1003.001
-    - attack.defense_evasion
+    - attack.stealth
     - attack.t1218.011
 logsource:
     category: process_creation

@@ -7,12 +7,11 @@ references:
     - https://lolbas-project.github.io/lolbas/Binaries/Wscript/
 author: dcrowder252
 date: 2026/09/05
-modified: 2026/09/05
+modified: 2026/12/14
 tags:
     - attack.execution
     - attack.t1059.005
     - attack.t1059.007
-    - attack.defense_evasion
 logsource:
     category: process_creation
     product: windows

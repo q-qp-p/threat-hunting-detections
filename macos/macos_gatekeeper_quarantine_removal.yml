@@ -1,0 +1,50 @@
+title: macOS Gatekeeper Bypass via Quarantine Attribute Removal
+id: 89e273c7-f7de-4c33-848e-bbafbc41ea1f
+status: experimental
+description: Detects xattr removing the com.apple.quarantine extended attribute, or clearing all extended attributes with the -c flag, which is functionally equivalent for bypassing Gatekeeper. Removing the quarantine attribute allows unsigned or non-notarized payloads to execute without a Gatekeeper warning. Known MDM deployment tools, package managers, and macOS automation services are excluded by parent process, and recursive removal against /Applications/ is excluded as deployment noise.
+references:
+    - https://attack.mitre.org/techniques/T1553/001/
+author: dcrowder252
+date: 2026/12/14
+modified: 2026/12/14
+tags:
+    - attack.defense-impairment
+    - attack.t1553.001
+logsource:
+    category: process_creation
+    product: macos
+detection:
+    selection_process:
+        Image|endswith: '/xattr'
+    selection_delete_quarantine:
+        CommandLine|re: '(\s-[a-zA-Z]*d[a-zA-Z]*\s.*com\.apple\.quarantine|com\.apple\.quarantine.*\s-[a-zA-Z]*d)'
+    selection_clear_all:
+        CommandLine|contains: ' -c '
+    filter_write:
+        CommandLine|contains: ' -w '
+    filter_recursive_applications:
+        CommandLine|re: '(?i)\s-[a-zA-Z]*r[a-zA-Z]*\s.*/Applications/'
+    filter_parent:
+        ParentImage|endswith:
+            - '/jamf'
+            - '/jamfagent'
+            - '/munki'
+            - '/puppet'
+            - '/chef'
+            - '/ansible'
+            - '/mdmclient'
+            - '/installd'
+            - '/restarter'
+            - 'com.apple.foundation.UserScriptService'
+    condition: selection_process and (selection_delete_quarantine or selection_clear_all) and not 1 of filter_*
+falsepositives:
+    - Developers removing quarantine from locally built or downloaded tooling, including Node.js tooling (node and JavaScript package manager launchers such as pnpm are intentionally not excluded as parents because they execute arbitrary JavaScript — scope by device group instead)
+    - IT administration scripts run interactively that strip quarantine outside the excluded parent processes
+    - Additional package managers or deployment tooling not in the parent exclusion list — extend filter_parent for your environment
+level: medium
+fields:
+    - Image
+    - CommandLine
+    - ParentImage
+    - User
+    - Hostname

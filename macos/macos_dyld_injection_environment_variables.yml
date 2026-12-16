@@ -1,0 +1,47 @@
+title: macOS DYLD Injection Environment Variables in Process Launch
+id: 0f7a7234-0f6f-4f93-9ff1-c6bef880d93c
+status: experimental
+description: Detects process launches referencing DYLD_INSERT_LIBRARIES or DYLD_LIBRARY_PATH. These environment variables force dylib injection at runtime and are not used in legitimate production software. Detection is based on the process command line, so it only sees variables supplied inline or through launchctl setenv; variables exported earlier in a shell session or set through an application or launchd plist are not visible. Legitimate use is limited to developer profiling and debugging workflows. Exclusions cover Xcode iOS Simulator and Expo/React Native tooling (launchctl getenv/unsetenv, simctl spawn setenv, launchd_sim, T3 Code (Beta)), the osx-arm64 installer, and Claude Code (shell snapshot command line and the Homebrew Caskroom binary). A parent process named claude is intentionally not excluded by name, since a malicious binary could use that name.
+references:
+    - https://attack.mitre.org/techniques/T1574/004/
+    - https://attack.mitre.org/techniques/T1574/006/
+author: dcrowder252
+date: 2026/12/14
+modified: 2026/12/14
+tags:
+    - attack.stealth
+    - attack.t1574.004
+    - attack.t1574.006
+logsource:
+    category: process_creation
+    product: macos
+detection:
+    selection:
+        CommandLine|contains:
+            - 'DYLD_INSERT_LIBRARIES'
+            - 'DYLD_LIBRARY_PATH'
+    filter_launchctl_read_cleanup:
+        CommandLine|re: '(?i)launchctl\s+(getenv|unsetenv)\s+DYLD_'
+    filter_simctl_setenv:
+        CommandLine|re: '(?i)simctl\s+spawn\s+.*launchctl\s+setenv\s+DYLD_'
+    filter_claude_shell_snapshot:
+        CommandLine|contains: '.claude/shell-snapshots/snapshot-zsh-'
+    filter_dev_tool_parents:
+        ParentImage|endswith:
+            - '/launchd_sim'
+            - '/T3 Code (Beta)'
+            - '/osx-arm64'
+    filter_claude_code_binary:
+        Image|re: '(?i)^(/opt/homebrew|/usr/local)/Caskroom/claude-code/[^/]+/claude$'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Developer profiling and debugging workflows on engineering endpoints — consider scoping by device group
+    - Developer tooling not in the exclusion list that sets DYLD variables for shell integration or build steps
+    - Extend the filters as additional developer tooling is identified in your environment
+level: high
+fields:
+    - Image
+    - CommandLine
+    - ParentImage
+    - User
+    - Hostname

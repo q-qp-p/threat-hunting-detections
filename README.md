@@ -2,7 +2,7 @@
 
 # Threat Hunting & Detection Engineering Portfolio
 
-![Last Updated](https://img.shields.io/badge/Last_Updated-2026--10--15-blue)
+![Last Updated](https://img.shields.io/badge/Last_Updated-2026--12--15-blue)
 ![GitHub Repo Size](https://img.shields.io/github/repo-size/dcrowder252/threat-hunting-detections)
 
 ## Table of Contents
@@ -51,6 +51,7 @@ threat-hunting-detections/
 │   ├── log-clearing/
 │   ├── scheduled-task-abuse/
 │   └── lolbins-curl-wget-python-netcat/
+├── macos/
 ├── cloud/
 │   ├── azure-entra-identity/
 │   └── aws-identity/
@@ -90,6 +91,12 @@ Each topic folder contains:
 | Log Clearing | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Scheduled Task Abuse | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | LOLBins — Curl, Wget, Python, Netcat | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+### macOS
+
+| Topic | Research | Hunt Doc | CrowdStrike | Splunk | KQL | Sigma |
+|---|---|---|---|---|---|---|
+| Gatekeeper Bypass, TCC Abuse, Dylib Hijacking & DYLD Injection | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ### Cloud
 

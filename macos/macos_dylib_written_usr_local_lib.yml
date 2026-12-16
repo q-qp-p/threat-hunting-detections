@@ -1,0 +1,31 @@
+title: macOS Dylib Written to /usr/local/lib
+id: 7c103e73-ed16-4e7f-ab06-d71251e415d4
+status: experimental
+description: Detects creation of a .dylib file under /usr/local/lib/. This path sits outside application bundles and is writable by root, so a dylib appearing here from an unexpected process is a strong indicator of dylib staging for hijacking. Scope is intentionally limited to this path — application bundle locations such as /Frameworks/ and /PlugIns/ generate extreme volume from app updates and installers without improving signal. Recall is intentionally low, and dylib staging in other locations is not covered by this rule.
+references:
+    - https://attack.mitre.org/techniques/T1574/004/
+author: dcrowder252
+date: 2026/12/14
+modified: 2026/12/14
+tags:
+    - attack.stealth
+    - attack.t1574.004
+logsource:
+    category: file_event
+    product: macos
+detection:
+    selection:
+        TargetFilename|contains: '/usr/local/lib/'
+        TargetFilename|endswith: '.dylib'
+    condition: selection
+falsepositives:
+    - Package managers and installers placing shared libraries in /usr/local/lib
+    - EDR agents installing or updating their own libraries
+    - Developers building and installing libraries locally
+    - Baseline the writing process and alert only on writers outside known package managers and security tooling
+level: medium
+fields:
+    - TargetFilename
+    - Image
+    - User
+    - Hostname

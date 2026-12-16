@@ -1,0 +1,35 @@
+title: macOS TCC Database Access by Unexpected Process
+id: 0577c003-1638-4fcb-8ec5-4c11a71142c4
+status: experimental
+description: Detects processes referencing the user-level or system-level TCC.db SQLite databases outside of tccd and trustd. Direct database writes are blocked by System Integrity Protection on modern macOS, so on current endpoints a hit is most often a read, but on legacy endpoints or hosts with SIP disabled it can indicate direct manipulation of privacy permissions. AI coding assistants commonly generate read-only enumeration hits (assistant process, then zsh, then sqlite3 or perl with SELECT statements) and should be baselined. The tccd and trustd exclusion reduces noise and does not imply those processes cannot be abused. This rule does not detect trusted-application abuse of TCC, where code runs inside a process that already holds TCC permissions and no database access occurs.
+references:
+    - https://attack.mitre.org/techniques/T1548/006/
+    - https://attack.mitre.org/techniques/T1059/002/
+author: dcrowder252
+date: 2026/12/14
+modified: 2026/12/14
+tags:
+    - attack.privilege_escalation
+    - attack.t1548.006
+logsource:
+    category: process_creation
+    product: macos
+detection:
+    selection:
+        CommandLine|contains: 'Library/Application Support/com.apple.TCC/TCC.db'
+    filter_system_processes:
+        Image|endswith:
+            - '/tccd'
+            - '/trustd'
+    condition: selection and not filter_system_processes
+falsepositives:
+    - AI coding assistants (GitHub Copilot MCP, Claude Code, and similar) enumerating TCC state with read-only SELECT queries through zsh, sqlite3, or perl
+    - Developer or IT troubleshooting of privacy permissions
+    - Any hit on a host with SIP disabled or running macOS Catalina or earlier should be treated as high priority regardless of the parent chain
+level: medium
+fields:
+    - Image
+    - CommandLine
+    - ParentImage
+    - User
+    - Hostname

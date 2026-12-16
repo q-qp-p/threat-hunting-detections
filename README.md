@@ -51,7 +51,8 @@ threat-hunting-detections/
 │   ├── log-clearing/
 │   ├── scheduled-task-abuse/
 │   └── lolbins-curl-wget-python-netcat/
-├── macos/
+├── macOS/
+│   └── gatekeeper-tcc-dylib-hijacking/
 ├── cloud/
 │   ├── azure-entra-identity/
 │   └── aws-identity/
